@@ -1,6 +1,5 @@
 import 'package:flutter_boilerplate/adapters/todo_storage_adapter.dart';
 import 'package:flutter_boilerplate/models/todo.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart'; // ignore: unnecessary_import
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'todo_service.g.dart';

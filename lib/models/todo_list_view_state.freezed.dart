@@ -26,16 +26,21 @@ $TodoListViewStateCopyWith<TodoListViewState> get copyWith => _$TodoListViewStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TodoListViewState&&const DeepCollectionEquality().equals(other.todos, todos));
+  final _this = this as TodoListViewState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TodoListViewState&&const DeepCollectionEquality().equals(other.todos, _this.todos));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(todos));
+int get hashCode {
+  final _this = this as TodoListViewState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.todos));
+}
 
 @override
 String toString() {
-  return 'TodoListViewState(todos: $todos)';
+  final _this = this as TodoListViewState;
+  return 'TodoListViewState(todos: ${_this.todos})';
 }
 
 
@@ -228,16 +233,18 @@ _$TodoListViewStateCopyWith<_TodoListViewState> get copyWith => __$TodoListViewS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TodoListViewState&&const DeepCollectionEquality().equals(other._todos, _todos));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TodoListViewState&&const DeepCollectionEquality().equals(other.todos, _todos));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_todos));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_todos));
+}
 
 @override
 String toString() {
-  return 'TodoListViewState(todos: $todos)';
+    return 'TodoListViewState(todos: $todos)';
 }
 
 

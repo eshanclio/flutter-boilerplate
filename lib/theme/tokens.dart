@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Seed colors used to build [ThemeData]. Views must read colors from
 /// `Theme.of(context).colorScheme`, never from this class — the theme is the

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_boilerplate/adapters/todo_storage_adapter.dart';
 import 'package:flutter_boilerplate/l10n/generated/app_localizations.dart';
 import 'package:flutter_boilerplate/models/todo.dart';
@@ -8,6 +7,7 @@ import 'package:flutter_boilerplate/views/todo_list/todo_list_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockTodoStorageAdapter extends Mock implements TodoStorageAdapter {}

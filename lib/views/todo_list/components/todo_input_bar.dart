@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_boilerplate/l10n/l10n_extension.dart';
 import 'package:flutter_boilerplate/theme/tokens.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Text field plus submit button for adding a todo. Both the keyboard's done
 /// action and the button call [onSubmit] with the trimmed title, then clear

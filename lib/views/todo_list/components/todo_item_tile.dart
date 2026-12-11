@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_boilerplate/l10n/l10n_extension.dart';
 import 'package:flutter_boilerplate/models/todo.dart';
 import 'package:flutter_boilerplate/theme/tokens.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One row in the todo list: a checkbox, the title (struck through when
 /// completed), and a delete button.

@@ -7,11 +7,12 @@ testing out of the box.
 ## Getting started
 
 ```bash
-flutter pub get
-flutter run -d chrome
+make install   # flutter pub get
+make run       # flutter run -d chrome
 ```
 
 Generated code is committed, so no codegen step is needed on a fresh clone.
+Run `make` on its own to list every target.
 
 ## What's included
 
@@ -50,8 +51,8 @@ may import.
 | `routes/` | go_router route definitions |
 
 This is not a convention you are trusted to remember —
-`dart run tool/check_architecture.dart` parses every import and fails the
-build on a violation. It runs in CI.
+`make arch` (`tool/check_architecture.dart`) parses every import and fails
+the build on a violation. It runs in CI.
 
 **`AGENTS.md` is the working contract.** The root file documents every rule
 and command; each layer folder has its own with that layer's specifics. Read
@@ -67,31 +68,63 @@ level. Storage is in-memory, so todos reset on reload; swapping in
 
 ## Commands
 
-```bash
-flutter test --exclude-tags golden                  # all tests except goldens
-flutter test --tags golden                          # golden tests
-flutter test --update-goldens --tags golden         # after an intended visual change
-dart run build_runner build --delete-conflicting-outputs   # freezed + riverpod
-flutter gen-l10n                                    # after editing ARB files
-dart run tool/check_architecture.dart               # layer boundaries
-dart analyze                                        # includes riverpod_lint
-dart format .
-flutter build web
-```
+The project is driven through a `Makefile`. Run `make` (or `make help`) to
+list every target with a one-line description.
+
+| Area | Target | What it does |
+|---|---|---|
+| Dependencies | `make install` | `flutter pub get` |
+| | `make upgrade` | Upgrades all packages to their latest versions (major versions included), shows what's still outdated, then regenerates code |
+| | `make clean` | `flutter clean`, then `flutter pub get` |
+| Running | `make run` | Runs the app in Chrome |
+| | `make build` | `flutter build web` |
+| Code generation | `make gen` | freezed + riverpod (`build_runner build`) |
+| | `make gen-watch` | `build_runner watch`, for development |
+| | `make l10n` | `flutter gen-l10n`, after editing ARB files |
+| | `make codegen` | `l10n` and `gen` together |
+| Quality | `make analyze` | `dart analyze`, includes riverpod_lint |
+| | `make lint-probe` | Confirms riverpod_lint is actually loaded |
+| | `make arch` | Checks layer boundaries |
+| | `make format` | Formats source files, skipping generated ones |
+| | `make format-check` | Fails if any source file is unformatted |
+| Tests | `make test` | All tests except goldens |
+| | `make golden` | Golden tests |
+| | `make golden-update` | Updates goldens after an intended visual change |
+| | `make integration` | Web integration tests (needs chromedriver, see below) |
+| All checks | `make check` | `arch`, `analyze`, `test`, `format-check`: run before every commit |
+
+### Upgrading packages
+
+`make upgrade` runs `flutter pub upgrade --major-versions`, so it raises the
+version constraints in `pubspec.yaml` and can pull in breaking changes. It
+then prints `flutter pub outdated` and runs `make codegen`. Afterwards, run
+`make check`, fix anything that broke, and commit `pubspec.yaml`,
+`pubspec.lock`, and the regenerated files together.
+
+### Golden tests
 
 Golden tests are excluded from CI because golden images do not reproduce
 byte-for-byte across operating systems. They are a local visual check.
 
-Web integration tests need `chromedriver`:
+### Integration tests
+
+Web integration tests need `chromedriver` running first:
 
 ```bash
 npx --yes @puppeteer/browsers install chromedriver@stable
 chromedriver --port=4444 &
-flutter drive \
-  --driver=test_driver/integration_test.dart \
-  --target=integration_test/todo_flow_test.dart \
-  -d web-server
+make integration
 ```
+
+`make integration` stops with these instructions if chromedriver isn't
+reachable. To use another port or test file:
+
+```bash
+make integration CHROMEDRIVER_PORT=9515 INTEGRATION_TARGET=integration_test/other_test.dart
+```
+
+`FLUTTER` and `DART` can be overridden the same way, for example
+`make test FLUTTER="fvm flutter"`.
 
 ## Adding a platform
 

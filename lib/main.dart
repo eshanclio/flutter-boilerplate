@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_boilerplate/l10n/generated/app_localizations.dart';
 import 'package:flutter_boilerplate/routes/app_router.dart';
 import 'package:flutter_boilerplate/theme/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const ProviderScope(child: App()));

@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.13.0
+  sdk: ^3.14.0
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -31,17 +31,12 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # Not referenced by this app's own code, but not removable: Material
-  # resolves some icons (e.g. the back button) to CupertinoIcons, and without
-  # this package `flutter build web` warns about missing font families.
-  cupertino_icons: ^1.0.8
-  flutter_riverpod: ^3.4.2
-  riverpod_annotation: ^4.0.6
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
   freezed_annotation: ^3.1.0
-  go_router: ^17.5.0
+  go_router: ^18.2.0
   intl: ^0.20.3
-  flutter_localizations:
-    sdk: flutter
+  material_ui: ^1.13.0
 
 dev_dependencies:
   flutter_test:
@@ -53,14 +48,9 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-  riverpod_generator: ^4.0.8
-  # A pre-release on purpose, and currently the only resolvable choice:
-  # riverpod_generator 4.x needs analyzer ^13, while the newest stable freezed
-  # (3.2.5) caps analyzer at <11 || ^12. `flutter pub get` fails outright on
-  # ^3.2.5. Revisit once freezed 4.0.0 ships stable — the caret already allows
-  # it, so that upgrade is a lockfile change only.
-  freezed: ^4.0.0-dev.3
-  build_runner: ^2.16.0
+  riverpod_generator: ^4.0.10
+  freezed: ^4.0.3
+  build_runner: ^2.17.1
   mocktail: ^1.0.5
   integration_test:
     sdk: flutter

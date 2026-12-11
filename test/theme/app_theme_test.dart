@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_boilerplate/theme/app_theme.dart';
 import 'package:flutter_boilerplate/theme/tokens.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('light theme uses Material 3 and light brightness', () {

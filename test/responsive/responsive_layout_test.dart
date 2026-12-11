@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_boilerplate/responsive/responsive_layout.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   Widget subject({bool withTablet = false, bool withDesktop = false}) {

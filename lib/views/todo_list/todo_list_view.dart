@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_boilerplate/l10n/l10n_extension.dart';
 import 'package:flutter_boilerplate/models/todo_list_view_state.dart';
 import 'package:flutter_boilerplate/responsive/responsive_layout.dart';
@@ -7,6 +6,7 @@ import 'package:flutter_boilerplate/theme/tokens.dart';
 import 'package:flutter_boilerplate/views/todo_list/components/todo_input_bar.dart';
 import 'package:flutter_boilerplate/views/todo_list/components/todo_item_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Maximum content width on tablet and desktop. A full-width list of
 /// checkboxes is unreadable on a wide screen.

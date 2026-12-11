@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_boilerplate/theme/tokens.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Turns design tokens into usable light and dark [ThemeData]. This is the
 /// only place tokens become a theme; every token in `tokens.dart` is consumed
