@@ -9,7 +9,7 @@ jobs:
   analyze-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: subosito/flutter-action@v2
         with:
@@ -55,9 +55,16 @@ jobs:
       # `dart analyze` exits 0 whether or not the plugin loaded, so a failed
       # plugin resolution would silently remove all riverpod enforcement while
       # CI stayed green. Assert a known violation is still reported.
+      #
+      # The probe is analyzed as a copy outside tool/lint_probe/: since Dart
+      # 3.14, analyzer plugins skip files matched by `analyzer: exclude:` even
+      # when the file is named on the command line, so analyzing the original
+      # would report nothing whether or not the plugin loaded.
       - name: Verify riverpod_lint is active
         run: |
-          if dart analyze tool/lint_probe/probe.dart 2>&1 \
+          cp tool/lint_probe/probe.dart tool/lint_probe_active.dart
+          trap 'rm -f tool/lint_probe_active.dart' EXIT
+          if dart analyze tool/lint_probe_active.dart 2>&1 \
             | tee /dev/stderr \
             | grep -q 'missing_provider_scope'; then
             echo "riverpod_lint is active."
@@ -82,7 +89,7 @@ jobs:
   integration-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: subosito/flutter-action@v2
         with:

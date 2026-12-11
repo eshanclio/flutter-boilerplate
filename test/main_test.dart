@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_boilerplate/l10n/generated/app_localizations.dart';
 import 'package:flutter_boilerplate/main.dart';
 import 'package:flutter_boilerplate/views/todo_list/todo_list_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('App boots at the todo list route', (tester) async {

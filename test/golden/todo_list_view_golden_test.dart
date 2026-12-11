@@ -1,7 +1,6 @@
 @Tags(['golden'])
 library;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_boilerplate/adapters/todo_storage_adapter.dart';
 import 'package:flutter_boilerplate/l10n/generated/app_localizations.dart';
 import 'package:flutter_boilerplate/models/todo.dart';
@@ -10,6 +9,7 @@ import 'package:flutter_boilerplate/theme/app_theme.dart';
 import 'package:flutter_boilerplate/views/todo_list/todo_list_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Fixed todos with fixed ids, so the golden is deterministic — the real
 /// service assigns timestamp-based ids, which would differ on every run.

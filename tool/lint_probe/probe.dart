@@ -11,6 +11,6 @@
 // This directory is excluded from the project-wide analyze in
 // analysis_options.yaml, so this violation does not fail normal runs. Do not
 // "fix" the missing ProviderScope below — the violation is the point.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const Placeholder());
